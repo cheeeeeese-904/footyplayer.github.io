@@ -191,18 +191,57 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(goal.x, y); ctx.lineTo(goal.x + goal.w, y); ctx.stroke();
   }
 
-  // keeper
+    // keeper
   ctx.save();
   ctx.translate(keeper.x, keeper.y);
+  const kw = keeper.w, kh = keeper.h;
+  // legs
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(-kw * 0.28, kh * 0.28, kw * 0.20, kh * 0.30);
+  ctx.fillRect(kw * 0.08, kh * 0.28, kw * 0.20, kh * 0.30);
+  // boots
+  ctx.fillStyle = '#111';
+  ctx.fillRect(-kw * 0.32, kh * 0.55, kw * 0.28, kh * 0.10);
+  ctx.fillRect(kw * 0.04, kh * 0.55, kw * 0.28, kh * 0.10);
+  // torso (jersey)
   ctx.fillStyle = '#ffd43b';
   ctx.beginPath();
-  ctx.roundRect(-keeper.w / 2, -keeper.h / 2, keeper.w, keeper.h, 14);
+  ctx.roundRect(-kw * 0.42, -kh * 0.28, kw * 0.84, kh * 0.60, 10);
   ctx.fill();
+  // jersey stripe
+  ctx.fillStyle = '#e67700';
+  ctx.fillRect(-kw * 0.42, -kh * 0.06, kw * 0.84, kh * 0.10);
+  // arms
+  ctx.strokeStyle = '#ffd43b';
+  ctx.lineWidth = Math.max(8, kw * 0.16);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-kw * 0.40, -kh * 0.20);
+  ctx.lineTo(-kw * 0.72, -kh * 0.34);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(kw * 0.40, -kh * 0.20);
+  ctx.lineTo(kw * 0.72, -kh * 0.34);
+  ctx.stroke();
+  // gloves
   ctx.fillStyle = '#4dabf7';
-  ctx.beginPath(); ctx.arc(-keeper.w / 2 - 4, -keeper.h / 2 + 18, 12, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(keeper.w / 2 + 4, -keeper.h / 2 + 18, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(-kw * 0.78, -kh * 0.36, Math.max(9, kw * 0.13), 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(kw * 0.78, -kh * 0.36, Math.max(9, kw * 0.13), 0, Math.PI * 2); ctx.fill();
+  // head
+  ctx.fillStyle = '#f1c27d';
+  ctx.beginPath();
+  ctx.arc(0, -kh * 0.44, Math.max(13, kw * 0.22), 0, Math.PI * 2);
+  ctx.fill();
+  // hair
+  ctx.fillStyle = '#3b2417';
+  ctx.beginPath();
+  ctx.arc(0, -kh * 0.50, Math.max(13, kw * 0.22), Math.PI, Math.PI * 2);
+  ctx.fill();
+  // eyes
+  ctx.fillStyle = '#111';
+  ctx.beginPath(); ctx.arc(-kw * 0.07, -kh * 0.45, 2.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(kw * 0.07, -kh * 0.45, 2.2, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
-
   // penalty spot
   ctx.fillStyle = 'rgba(255,255,255,0.6)';
   ctx.beginPath(); ctx.ellipse(ballStart.x, ballStart.y, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
