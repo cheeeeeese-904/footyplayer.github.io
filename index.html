@@ -3,35 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚽ Penalty King</title>
+<title>⚽ Career Path — Guess the Footballer</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="wrap">
-  <canvas id="game"></canvas>
+<div id="app">
+  <header>
+    <div class="brand">⚽ CAREER PATH</div>
+    <div class="stats">
+      <span id="streakEl">🔥 0</span>
+      <span id="bestEl">🏆 0</span>
+    </div>
+  </header>
 
-  <div id="hud">
-    <div id="scoreboard">SCORE: <span id="score">0</span> / 10</div>
-    <div id="streak"></div>
+  <main>
+    <div id="puzzleLabel">DAILY #1</div>
+    <div id="clubs"></div>
+    <div id="timerBar"><div id="timerFill"></div></div>
+    <div id="feedback"></div>
+  </main>
+
+  <div id="inputArea">
+    <div id="suggestions" class="hidden"></div>
+    <input id="guessInput" type="text" placeholder="Type the player's name…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
   </div>
 
-  <div id="intro">
-    <h1>⚽ PENALTY KING</h1>
-    <p>Tap the goal to aim. Hold for power. Release to shoot.</p>
-    <p>10 shots. Beat the keeper. How many can you score?</p>
-    <button id="startBtn">START</button>
-  </div>
-
-  <div id="result">
-    <h2 id="resultTitle">FULL TIME</h2>
-    <div id="resultScore">0 / 10</div>
-    <div id="resultRank"></div>
-    <button id="shareBtn">SHARE YOUR SCORE</button>
-    <button id="againBtn">PLAY AGAIN</button>
-  </div>
-
-  <button id="shareTop">Share</button>
+  <footer>
+    <button id="randomBtn">🎲 RANDOM PLAYER</button>
+    <button id="shareBtn">SHARE</button>
+  </footer>
 </div>
+
+<div id="modal" class="hidden">
+  <div class="card">
+    <div id="modalEmoji"></div>
+    <h2 id="modalTitle">GOT IT!</h2>
+    <div id="modalPlayer"></div>
+    <div id="modalClubs"></div>
+    <div id="modalScore"></div>
+    <div class="modal-buttons">
+      <button id="modalShare">SHARE</button>
+      <button id="modalNext">NEXT</button>
+    </div>
+  </div>
+</div>
+
+<script src="careers.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
