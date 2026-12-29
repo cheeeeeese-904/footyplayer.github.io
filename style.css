@@ -56,4 +56,6 @@ footer button:active { transform:scale(.97); }
 #modalNext { background:#2a3b5f; color:#e8eefc; }
 #videoWrap { width:100%; aspect-ratio:16/11; border-radius:12px; margin-top:8px; overflow:hidden; background:#000; flex-shrink:0; }
 #videoFrame { width:100%; height:100%; border:0; display:block; }
+#videoWrap { width:100%; aspect-ratio:16/11; border-radius:12px; margin-top:8px; overflow:hidden; background:#000; flex-shrink:0; }
+#videoFrame { width:100%; height:100%; border:0; display:block; }
 
