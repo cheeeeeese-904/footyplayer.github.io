@@ -54,3 +54,6 @@ footer button:active { transform:scale(.97); }
 .modal-buttons button { flex:1; padding:12px; border-radius:9px; border:none; font-weight:800; font-size:13px; cursor:pointer; }
 #modalShare { background:#22c55e; color:#04130a; }
 #modalNext { background:#2a3b5f; color:#e8eefc; }
+#videoWrap { width:100%; aspect-ratio:16/11; border-radius:12px; margin-top:8px; overflow:hidden; background:#000; flex-shrink:0; }
+#videoFrame { width:100%; height:100%; border:0; display:block; }
+
