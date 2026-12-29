@@ -1,34 +1,49 @@
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
-html,body { height:100%; overflow:hidden; background:#0b1d12; font-family:system-ui,-apple-system,sans-serif; }
-#wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
-canvas { display:block; touch-action:none; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; background:#0b1220; color:#e8eefc; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; overflow:hidden; }
+#app { position:fixed; inset:0; display:flex; flex-direction:column; max-width:520px; margin:0 auto; padding:14px 16px; height:100vh; height:100dvh; }
 
-#hud { position:absolute; top:12px; left:0; right:0; text-align:center; pointer-events:none; z-index:5; }
-#scoreboard { font-size:22px; font-weight:800; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.7); letter-spacing:1px; }
-#streak { font-size:16px; color:#ffe066; font-weight:700; margin-top:4px; min-height:22px; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+header { display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+.brand { font-weight:800; letter-spacing:1.5px; font-size:15px; color:#fbbf24; }
+.stats { display:flex; gap:12px; font-size:14px; font-weight:700; color:#cbd5e1; }
 
-#intro, #result {
-  position:absolute; inset:0; z-index:10; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; text-align:center; padding:24px;
-  background:rgba(6,20,12,.88); color:#fff; backdrop-filter:blur(4px);
-}
-#intro h1 { font-size:40px; letter-spacing:2px; margin-bottom:18px; text-shadow:0 4px 16px rgba(0,0,0,.6); }
-#intro p { font-size:16px; line-height:1.5; color:#cfe8d8; max-width:420px; margin-bottom:8px; }
-#intro button, #result button {
-  margin-top:20px; padding:14px 40px; font-size:20px; font-weight:800; letter-spacing:1px;
-  border:none; border-radius:12px; background:#2ecc71; color:#06210f; cursor:pointer;
-  box-shadow:0 6px 0 #1f9d55, 0 8px 24px rgba(0,0,0,.4); transition:transform .06s;
-}
-#intro button:active, #result button:active { transform:translateY(4px); box-shadow:0 2px 0 #1f9d55; }
+main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:0; }
+#puzzleLabel { font-size:12px; letter-spacing:2px; color:#64748b; font-weight:700; }
 
-#result { display:none; }
-#result h2 { font-size:30px; letter-spacing:2px; }
-#resultScore { font-size:64px; font-weight:900; margin:12px 0; color:#ffe066; }
-#resultRank { font-size:20px; color:#cfe8d8; margin-bottom:8px; }
-#shareBtn { background:#4dabf7; box-shadow:0 6px 0 #2b7fc0, 0 8px 24px rgba(0,0,0,.4); color:#04192b; }
-#againBtn { background:#2ecc71; }
+#clubs { display:flex; flex-direction:column; gap:8px; width:100%; max-width:360px; max-height:52vh; overflow-y:auto; }
+.club-row { display:flex; align-items:center; gap:12px; background:#16213a; border:1px solid #24304d; border-radius:12px; padding:6px 10px; animation:pop .3s cubic-bezier(.2,1.4,.4,1); flex-shrink:0; }
+.club-badge { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; color:#fff; flex-shrink:0; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+.club-name { font-size:14px; font-weight:600; }
+@keyframes pop { from { transform:scale(.6) translateY(8px); opacity:0; } to { transform:none; opacity:1; } }
 
-#shareTop {
-  position:absolute; top:12px; right:12px; z-index:20; padding:8px 14px; border:none;
-  border-radius:8px; background:rgba(0,0,0,.5); color:#fff; font-size:13px; cursor:pointer;
-}
+#timerBar { width:100%; max-width:360px; height:4px; background:#16213a; border-radius:2px; overflow:hidden; flex-shrink:0; }
+#timerFill { height:100%; width:0; background:linear-gradient(90deg,#22c55e,#fbbf24); border-radius:2px; }
+#feedback { min-height:20px; font-size:14px; color:#f87171; font-weight:600; }
+
+#inputArea { position:relative; margin-bottom:10px; flex-shrink:0; }
+#guessInput { width:100%; padding:14px 16px; font-size:16px; border-radius:12px; border:1px solid #2a3b5f; background:#101a30; color:#fff; outline:none; }
+#guessInput:focus { border-color:#22c55e; }
+#guessInput:disabled { opacity:.5; }
+#suggestions { position:absolute; bottom:100%; left:0; right:0; background:#16213a; border:1px solid #2a3b5f; border-radius:12px; margin-bottom:6px; overflow:hidden; z-index:10; }
+.sug { padding:12px 16px; font-size:15px; font-weight:600; cursor:pointer; border-bottom:1px solid #1e2a45; }
+.sug:last-child { border-bottom:none; }
+.sug:hover, .sug:active { background:#1e2a45; }
+.hidden { display:none !important; }
+
+footer { display:flex; gap:10px; flex-shrink:0; }
+footer button { flex:1; padding:12px; border-radius:10px; font-size:14px; font-weight:800; letter-spacing:.5px; cursor:pointer; background:#16213a; color:#e8eefc; border:1px solid #2a3b5f; }
+footer button:active { transform:scale(.97); }
+
+#modal { position:fixed; inset:0; background:rgba(4,8,16,.82); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+.card { background:#131e36; border:1px solid #2a3b5f; border-radius:20px; padding:24px; width:100%; max-width:360px; text-align:center; animation:pop .35s cubic-bezier(.2,1.4,.4,1); }
+#modalEmoji { font-size:22px; letter-spacing:4px; margin-bottom:10px; }
+#modalTitle { font-size:26px; font-weight:900; letter-spacing:1px; margin-bottom:6px; }
+#modalPlayer { font-size:20px; font-weight:800; color:#fbbf24; margin-bottom:12px; }
+#modalClubs { font-size:13px; color:#94a3b8; margin-bottom:12px; line-height:1.5; }
+#modalScore { font-size:28px; font-weight:900; color:#22c55e; margin-bottom:18px; }
+.modal-buttons { display:flex; gap:10px; }
+.modal-buttons button { flex:1; padding:14px; border-radius:10px; border:none; font-weight:800; font-size:14px; cursor:pointer; }
+#modalShare { background:#22c55e; color:#04130a; }
+#modalNext { background:#2a3b5f; color:#e8eefc; }
+
+.shake { animation:shake .3s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
