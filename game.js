@@ -8,7 +8,6 @@ let W, H, scale;
 function resize() {
   const maxW = Math.min(window.innerWidth, 900);
   const maxH = window.innerHeight;
-  // field aspect ~ 3:2 landscape
   W = maxW;
   H = Math.min(maxH, W * 0.66);
   canvas.width = W * devicePixelRatio;
@@ -48,7 +47,6 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { state.keys[e.key.toLowerCase()] = false; });
 
-// joystick
 const joy = document.getElementById('joystick');
 const stick = document.getElementById('stick');
 let joyActive = false, joyVec = { x: 0, y: 0 }, joyId = null;
@@ -74,26 +72,22 @@ function moveJoy(t) {
 }
 function resetStick() { stick.style.transform = 'translate(0,0)'; }
 
-// shoot button
 const shootBtn = document.getElementById('shoot');
 let shootPressed = false;
 shootBtn.addEventListener('touchstart', e => { shootPressed = true; e.preventDefault(); }, { passive: false });
 shootBtn.addEventListener('touchend', e => { shootPressed = false; e.preventDefault(); }, { passive: false });
 
-// ---- physics ----
+// ---- physics constants ----
+const FRICTION = 0.985;
+const PLAYER_ACC = 0.9;
+const BALL_ACC = 0.7;
+const MAX_SPEED = 5.5;
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
 function updatePlayer(p, ax, ay) {
   const hasInput = ax !== 0 || ay !== 0;
-shootBtn.addEventListener('touchend', e => { shootPressed = false; e.preventDefault(); }, { passive: false });
 
-const FRICTION = 0.985;        // ← new line 87
-const PLAYER_ACC = 0.9;        // ← new line 88
-const BALL_ACC = 0.7;          // ← new line 89
-const MAX_SPEED = 5.5;         // ← new line 90
-                               // ← new line 91 (blank)
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }  // ← new line 92
-
-// ---- physics ----            // ← now line 94
-function updatePlayer(p, ax, ay) {  // ← now line 95
   if (hasInput) {
     p.vx += ax * PLAYER_ACC;
     p.vy += ay * PLAYER_ACC;
@@ -121,7 +115,6 @@ function collideBallWithPlayer(p) {
     const nx = dx / d, ny = dy / d;
     const overlap = minD - d;
     b.x += nx * overlap; b.y += ny * overlap;
-    // transfer player velocity + kick
     const kick = 4.5;
     b.vx = p.vx * 0.8 + nx * kick;
     b.vy = p.vy * 0.8 + ny * kick;
@@ -132,10 +125,8 @@ function updateBall() {
   const b = state.ball;
   b.vx *= FRICTION; b.vy *= FRICTION;
   b.x += b.vx; b.y += b.vy;
-  // top/bottom walls
   if (b.y < b.r) { b.y = b.r; b.vy *= -0.8; }
   if (b.y > H - b.r) { b.y = H - b.r; b.vy *= -0.8; }
-  // goals
   const goalTop = H / 2 - GOAL_H / 2;
   const goalBot = H / 2 + GOAL_H / 2;
   if (b.x < b.r) {
@@ -159,18 +150,16 @@ function score(who) {
 }
 
 function aiMove() {
-  const ai = state.p2, b = state.ball, human = state.p1;
-  // target: chase ball, but bias toward own goal side
+  const ai = state.p2, b = state.ball;
   let tx = b.x + b.vx * 6;
   let ty = b.y + b.vy * 6;
-  // if ball is left of AI, move toward it; if right, cover goal
-  const goalX = W - 10, goalY = H / 2;
+  const goalX = W - 10;
   if (b.x > W * 0.6) { tx = Math.max(b.x, goalX - 60); ty = b.y; }
   const dx = tx - ai.x, dy = ty - ai.y;
   const d = Math.hypot(dx, dy) || 1;
   const ax = (dx / d) * 0.75;
   const ay = (dy / d) * 0.75;
-  if (joyActive && Math.hypot(joyVec.x, joyVec.y) > 0.15) { ax += joyVec.x; ay += joyVec.y; }
+  updatePlayer(ai, ax, ay);
 }
 
 function playerInput() {
@@ -180,11 +169,10 @@ function playerInput() {
   if (k['s'] || k['arrowdown']) ay += 1;
   if (k['a'] || k['arrowleft']) ax -= 1;
   if (k['d'] || k['arrowright']) ax += 1;
-  if (joyActive) { ax += joyVec.x; ay += joyVec.y; }
+  if (joyActive && Math.hypot(joyVec.x, joyVec.y) > 0.15) { ax += joyVec.x; ay += joyVec.y; }
   const len = Math.hypot(ax, ay);
   if (len > 1) { ax /= len; ay /= len; }
   updatePlayer(state.p1, ax, ay);
-  // shoot: burst ball if near
   if (state.keys[' '] || shootPressed) {
     const b = state.ball;
     const dx = b.x - state.p1.x, dy = b.y - state.p1.y;
@@ -199,23 +187,19 @@ function playerInput() {
 // ---- render ----
 function draw() {
   ctx.clearRect(0, 0, W, H);
-  // field
   ctx.fillStyle = '#2d6a4f';
   ctx.fillRect(0, 0, W, H);
-  // stripes
   ctx.fillStyle = 'rgba(255,255,255,0.04)';
   for (let i = 0; i < 6; i += 2) ctx.fillRect((i / 6) * W, 0, W / 6, H);
-  // midline + circle
   ctx.strokeStyle = 'rgba(255,255,255,0.4)';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
   ctx.beginPath(); ctx.arc(W / 2, H / 2, 60, 0, Math.PI * 2); ctx.stroke();
-  // goals
   const gt = H / 2 - GOAL_H / 2;
   ctx.fillStyle = '#e9ecef';
   ctx.fillRect(0, gt, 8, GOAL_H);
   ctx.fillRect(W - 8, gt, 8, GOAL_H);
-  // players
+
   const drawPlayer = (p, color) => {
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -227,7 +211,7 @@ function draw() {
   };
   drawPlayer(state.p1, '#4dabf7');
   drawPlayer(state.p2, '#ff6b6b');
-  // ball
+
   const b = state.ball;
   ctx.beginPath();
   ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -251,7 +235,6 @@ function loop() {
 }
 loop();
 
-// ---- share ----
 document.getElementById('share').addEventListener('click', async () => {
   const text = `I scored ${state.p1.score} in Pocket Soccer ⚽ Can you beat me? ${location.href}`;
   try {
