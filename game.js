@@ -81,19 +81,22 @@ shootBtn.addEventListener('touchstart', e => { shootPressed = true; e.preventDef
 shootBtn.addEventListener('touchend', e => { shootPressed = false; e.preventDefault(); }, { passive: false });
 
 // ---- physics ----
-const FRICTION = 0.985;
-const PLAYER_ACC = 0.9;
-const BALL_ACC = 0.7;
-const MAX_SPEED = 5.5;
-
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
 function updatePlayer(p, ax, ay) {
-  p.vx += ax * PLAYER_ACC;
-  p.vy += ay * PLAYER_ACC;
-  const sp = Math.hypot(p.vx, p.vy);
-  if (sp > MAX_SPEED) { p.vx = p.vx / sp * MAX_SPEED; p.vy = p.vy / sp * MAX_SPEED; }
-  p.vx *= FRICTION; p.vy *= FRICTION;
+  const hasInput = ax !== 0 || ay !== 0;
+
+  if (hasInput) {
+    p.vx += ax * PLAYER_ACC;
+    p.vy += ay * PLAYER_ACC;
+    const sp = Math.hypot(p.vx, p.vy);
+    if (sp > MAX_SPEED) { p.vx = p.vx / sp * MAX_SPEED; p.vy = p.vy / sp * MAX_SPEED; }
+    p.vx *= FRICTION; p.vy *= FRICTION;
+  } else {
+    p.vx *= 0.6;
+    p.vy *= 0.6;
+    if (Math.abs(p.vx) < 0.05) p.vx = 0;
+    if (Math.abs(p.vy) < 0.05) p.vy = 0;
+  }
+
   p.x += p.vx; p.y += p.vy;
   p.x = clamp(p.x, p.r, W - p.r);
   p.y = clamp(p.y, p.r, H - p.r);
