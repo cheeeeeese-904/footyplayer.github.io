@@ -245,7 +245,7 @@ function update(dt) {
     }
 
     // crossed goal line?
-    if (ball.y <= goal.y + ball.h * 0.5) {
+    if (ball.y <= goal.y + ball.r) {
       const inX = ball.x > goal.x + 6 && ball.x < goal.x + goal.w - 6;
       keeper.diving = 0;
       phase = 'resolved';
