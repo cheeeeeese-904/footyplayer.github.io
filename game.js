@@ -353,7 +353,9 @@ function startGame(inc, m) {
   const vw = document.getElementById('videoWrap');
   const vf = document.getElementById('videoFrame');
   if (inc.yt) {
-    vf.src = `https://www.youtube-nocookie.com/embed/${inc.yt}?rel=0&modestbranding=1`;
+    const start = inc.ytStart != null ? `&start=${inc.ytStart}` : '';
+    const end = inc.ytEnd != null ? `&end=${inc.ytEnd}` : '';
+    vf.src = `https://www.youtube-nocookie.com/embed/${inc.yt}?rel=0&modestbranding=1${start}${end}`;
     vw.classList.remove('hidden');
     canvas.style.display = 'none';
     if (raf) { cancelAnimationFrame(raf); raf = null; }
