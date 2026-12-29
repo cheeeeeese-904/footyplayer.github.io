@@ -3,21 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚽ Pocket Soccer</title>
+<title>⚽ Penalty King</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="game-wrap">
+<div id="wrap">
   <canvas id="game"></canvas>
+
   <div id="hud">
-    <div class="score"><span id="p1">0</span> - <span id="p2">0</span></div>
-    <div id="msg"></div>
+    <div id="scoreboard">SCORE: <span id="score">0</span> / 10</div>
+    <div id="streak"></div>
   </div>
-  <div id="controls">
-    <div id="joystick"><div id="stick"></div></div>
-    <button id="shoot">SHOOT</button>
+
+  <div id="intro">
+    <h1>⚽ PENALTY KING</h1>
+    <p>Tap the goal to aim. Hold for power. Release to shoot.</p>
+    <p>10 shots. Beat the keeper. How many can you score?</p>
+    <button id="startBtn">START</button>
   </div>
-  <button id="share">Share score</button>
+
+  <div id="result">
+    <h2 id="resultTitle">FULL TIME</h2>
+    <div id="resultScore">0 / 10</div>
+    <div id="resultRank"></div>
+    <button id="shareBtn">SHARE YOUR SCORE</button>
+    <button id="againBtn">PLAY AGAIN</button>
+  </div>
+
+  <button id="shareTop">Share</button>
 </div>
 <script src="game.js"></script>
 </body>
