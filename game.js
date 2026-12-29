@@ -83,7 +83,17 @@ shootBtn.addEventListener('touchend', e => { shootPressed = false; e.preventDefa
 // ---- physics ----
 function updatePlayer(p, ax, ay) {
   const hasInput = ax !== 0 || ay !== 0;
+shootBtn.addEventListener('touchend', e => { shootPressed = false; e.preventDefault(); }, { passive: false });
 
+const FRICTION = 0.985;        // ← new line 87
+const PLAYER_ACC = 0.9;        // ← new line 88
+const BALL_ACC = 0.7;          // ← new line 89
+const MAX_SPEED = 5.5;         // ← new line 90
+                               // ← new line 91 (blank)
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }  // ← new line 92
+
+// ---- physics ----            // ← now line 94
+function updatePlayer(p, ax, ay) {  // ← now line 95
   if (hasInput) {
     p.vx += ax * PLAYER_ACC;
     p.vy += ay * PLAYER_ACC;
@@ -160,7 +170,7 @@ function aiMove() {
   const d = Math.hypot(dx, dy) || 1;
   const ax = (dx / d) * 0.75;
   const ay = (dy / d) * 0.75;
-  updatePlayer(ai, ax, ay);
+  if (joyActive && Math.hypot(joyVec.x, joyVec.y) > 0.15) { ax += joyVec.x; ay += joyVec.y; }
 }
 
 function playerInput() {
