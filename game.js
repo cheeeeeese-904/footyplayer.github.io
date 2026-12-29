@@ -344,14 +344,26 @@ function renderIncident(inc) {
 }
 
 function startGame(inc, m) {
-  stopAnim();
   current = inc; mode = m; picked = null;
   renderIncident(inc);
   modal.classList.add('hidden');
   puzzleLabel.textContent = m === 'daily' ? `DAILY #${dayNum()}` : 'RANDOM INCIDENT';
   renderStats();
-  resizeCanvas();
-  startAnim();
+  sceneObj = SCENES[inc.visual] || SCENES.handball;
+  const vw = document.getElementById('videoWrap');
+  const vf = document.getElementById('videoFrame');
+  if (inc.yt) {
+    vf.src = `https://www.youtube-nocookie.com/embed/${inc.yt}?rel=0&modestbranding=1`;
+    vw.classList.remove('hidden');
+    canvas.style.display = 'none';
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  } else {
+    vf.src = '';
+    vw.classList.add('hidden');
+    canvas.style.display = 'block';
+    resizeCanvas();
+    startAnim();
+  }
 }
 
 function pick(opt) {
