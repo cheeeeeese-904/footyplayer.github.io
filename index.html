@@ -3,30 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>⚽ Career Path</title>
+<title>⚽ VAR Check</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand">⚽ CAREER PATH</div>
+    <div class="brand">⚽ VAR CHECK</div>
     <div class="stats">
       <span id="streakEl">🔥 0</span>
-      <span id="bestEl">🏆 0</span>
+      <span id="bestEl">🏆 0%</span>
     </div>
   </header>
 
-  <main>
-    <div id="puzzleLabel">DAILY #1</div>
-    <div id="clubs"></div>
-    <div id="timerBar"><div id="timerFill"></div></div>
-    <div id="guesses"></div>
-  </main>
+  <div id="puzzleLabel">DAILY #1</div>
 
-  <div id="inputArea">
-    <div id="suggestions" class="hidden"></div>
-    <input id="guessInput" type="text" placeholder="Type the player's name…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div id="incident">
+    <div class="meta">
+      <span id="compEl">Premier League</span>
+      <span id="minEl">98'</span>
+      <span id="scoreEl">1-1</span>
+    </div>
+    <div id="titleEl">Last kick of the game</div>
+    <div id="descEl"></div>
   </div>
+
+  <canvas id="scene"></canvas>
+
+  <div id="choices"></div>
 
   <footer>
     <button id="randomBtn">🎲 RANDOM</button>
@@ -36,11 +40,15 @@
 
 <div id="modal" class="hidden">
   <div class="card">
-    <div id="modalEmoji"></div>
-    <h2 id="modalTitle">GOT IT!</h2>
-    <div id="modalPlayer"></div>
-    <div id="modalClubs"></div>
-    <div id="modalScore"></div>
+    <div id="verdict"></div>
+    <div class="calls">
+      <div class="call"><span class="lbl">YOUR CALL</span><span id="yourCall"></span></div>
+      <div class="call"><span class="lbl">REF SAID</span><span id="refCall"></span></div>
+    </div>
+    <div id="refNote"></div>
+    <div id="crowdTitle">HOW FANS VOTED</div>
+    <div id="crowdBars"></div>
+    <div id="agreeLine"></div>
     <div class="modal-buttons">
       <button id="modalShare">SHARE</button>
       <button id="modalNext">NEXT</button>
@@ -48,7 +56,7 @@
   </div>
 </div>
 
-<script src="careers.js?v=30"></script>
-<script src="game.js?v=30"></script>
+<script src="incidents.js?v=1"></script>
+<script src="game.js?v=1"></script>
 </body>
 </html>
